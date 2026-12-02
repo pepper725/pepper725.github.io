@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://pepper725.github.io/HeteroTalk/heterotalk-overview.webp">
   <title>HeteroTalk · AAAI 2027</title>
-  <link rel="stylesheet" href="project.37cf7246f6d5.css">
+  <link rel="stylesheet" href="project.ccf90e57529c.css">
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -18,6 +18,7 @@
     <nav class="section-navigation" aria-label="Page sections">
       <a class="site-name" href="#top">HeteroTalk</a>
       <div class="section-links">
+        <a href="#motivation">Motivation</a>
         <a href="#abstract">Abstract</a>
         <a href="#demo">Demo</a>
         <a href="#method">Method</a>
@@ -40,12 +41,23 @@
       </nav>
     </header>
 
-    <figure class="paper-figure overview-figure">
-      <a href="heterotalk-overview.webp" aria-label="Open the full-resolution HeteroTalk overview">
-        <img src="heterotalk-overview.webp" alt="HeteroTalk uses continuous lip latents and discrete rest-face codes, with policy refinement applied to the discrete codes." width="1528" height="796" fetchpriority="high">
-      </a>
-      <figcaption>HeteroTalk preserves lip and jaw motion with continuous latents. The rest of the face uses discrete prototypes whose selection is refined during training.</figcaption>
-    </figure>
+    <section id="motivation" class="section" aria-labelledby="motivation-title">
+      <h2 id="motivation-title">Motivation</h2>
+      <div class="motivation-grid">
+        <figure class="paper-figure">
+          <a href="heterotalk-overview.webp" aria-label="Open the full-resolution HeteroTalk overview">
+            <img src="heterotalk-overview.webp" alt="HeteroTalk uses continuous lip latents and discrete rest-face codes, with policy refinement applied to the discrete codes." width="1528" height="796" fetchpriority="high">
+          </a>
+          <figcaption>HeteroTalk preserves lip and jaw motion with continuous latents. The rest of the face uses discrete prototypes whose selection is refined during training.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <a href="biwi-motivation.png" aria-label="Open the full-resolution BIWI scatter plot">
+            <img src="biwi-motivation.png" alt="On BIWI Test-A, HeteroTalk has the lowest lip vertex error and facial dynamics deviation among the 11 methods shown." width="1392" height="777" decoding="async">
+          </a>
+          <figcaption><strong>BIWI Test-A</strong> (11 methods). Lower is better. <a href="#results">Full results</a>.</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section id="abstract" class="section prose">
       <h2>Abstract</h2>

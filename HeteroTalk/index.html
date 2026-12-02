@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HeteroTalk combines continuous lip and jaw motion with discrete rest-face prototypes for speech-driven 3D facial animation. AAAI 2027.">
+  <meta property="og:title" content="HeteroTalk · AAAI 2027">
+  <meta property="og:description" content="Heterogeneity-Matched Motion Representation with Prototype-Space Policy Refinement for Speech-Driven 3D Facial Animation">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://pepper725.github.io/HeteroTalk/heterotalk-overview.webp">
+  <title>HeteroTalk · AAAI 2027</title>
+  <link rel="stylesheet" href="project.37cf7246f6d5.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="section-navigation" aria-label="Page sections">
+      <a class="site-name" href="#top">HeteroTalk</a>
+      <div class="section-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#demo">Demo</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">BibTeX</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <header id="top" class="project-header">
+      <h1><strong>HeteroTalk:</strong> Heterogeneity-Matched Motion Representation with Prototype-Space Policy Refinement for Speech-Driven 3D Facial Animation</h1>
+      <p class="authors"><span>Jin‘ang Han<sup>*</sup></span><span>Xiangyue Zhang<sup>*</sup></span><span>Zhigang Tu<sup>†</sup></span></p>
+      <p class="affiliation">Wuhan University</p>
+      <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+      <p class="venue">AAAI 2027</p>
+      <nav class="paper-actions" aria-label="Paper links">
+        <a class="paper-button primary" href="#demo">Project</a>
+        <a class="paper-button" href="https://github.com/pepper725/HeteroTalk" title="GitHub repository. The implementation is forthcoming.">Code</a>
+        <button class="paper-button" type="button" disabled aria-label="PDF, forthcoming">PDF</button>
+      </nav>
+    </header>
+
+    <figure class="paper-figure overview-figure">
+      <a href="heterotalk-overview.webp" aria-label="Open the full-resolution HeteroTalk overview">
+        <img src="heterotalk-overview.webp" alt="HeteroTalk uses continuous lip latents and discrete rest-face codes, with policy refinement applied to the discrete codes." width="1528" height="796" fetchpriority="high">
+      </a>
+      <figcaption>HeteroTalk preserves lip and jaw motion with continuous latents. The rest of the face uses discrete prototypes whose selection is refined during training.</figcaption>
+    </figure>
+
+    <section id="abstract" class="section prose">
+      <h2>Abstract</h2>
+      <p>Speech-driven 3D facial animation must preserve phoneme-accurate articulation and natural facial dynamics. Existing methods usually impose one continuous or discrete representation on the whole face. This creates two coupled mismatches. A face-wide continuous space can average underconstrained rest-face dynamics, while face-wide quantization can erase subtle articulation. Single-trajectory supervision can also bias a discrete rest space toward conservative prototype paths. To address these coupled mismatches, we present HeteroTalk, whose key insight is that regional motion heterogeneity should determine both representation and refinement. Heterogeneity-Matched Motion Representation (HMMR) addresses the representation mismatch with continuous lip and jaw latents and discrete rest-face prototypes. Prototype-Space Policy Refinement (PSPR) addresses the refinement mismatch by comparing groups of rest-code trajectories through sequence-level dynamics feedback. PSPR directly refines HMMR’s prototype selection and keeps articulation outside the sampled action space. Experiments on VOCASET and BIWI demonstrate state-of-the-art results under standard benchmark protocols.</p>
+    </section>
+
+    <section id="demo" class="section video-section" aria-labelledby="video-title">
+      <h2 id="video-title">Demo video</h2>
+      <video controls preload="none" playsinline width="960" height="540" poster="demo-poster.webp" aria-label="HeteroTalk project video">
+        <source src="heterotalk-demo.mp4" type="video/mp4">
+        <a href="heterotalk-demo.mp4">Open the project video</a>
+      </video>
+    </section>
+
+    <section id="method" class="section prose">
+      <h2>Method</h2>
+      <p><strong>Heterogeneity-Matched Motion Representation (HMMR).</strong> HeteroTalk encodes lip and jaw motion in a continuous latent space and uses parallel residual vector quantization for the rest of the face. An autoregressive generator predicts both representations from speech, speaker identity, and motion history. A shared decoder reconstructs the full-face mesh.</p>
+      <p><strong>Prototype-Space Policy Refinement (PSPR).</strong> For each speech and identity condition, PSPR samples several rest-code trajectories and evaluates their position and velocity statistics after decoding. The lip head stays frozen during refinement. At inference, nearest-code lookup yields a single deterministic autoregressive pass.</p>
+      <figure class="paper-figure">
+        <a href="method.webp" aria-label="Open the full-resolution HeteroTalk architecture diagram">
+          <img src="method.webp" alt="The HMMR motion codec, mixed-latent autoregressive generator, and PSPR training pipeline." width="1534" height="728" loading="lazy">
+        </a>
+        <figcaption>Red and blue indicate the continuous lip and discrete rest-face pathways, respectively.</figcaption>
+      </figure>
+    </section>
+
+    <section id="results" class="section">
+      <h2>Results</h2>
+      <p class="section-intro">HeteroTalk achieves the lowest reported LVE, MOD, and FDD among the methods compared on each benchmark. Lower values are better. A dash indicates an unreported result.</p>
+        <div class="benchmark-grid">
+          <article class="benchmark">
+          <h3>BIWI <small>Test-A</small></h3>
+          <table aria-label="BIWI Test-A benchmark results">
+            <thead><tr><th scope="col">Method</th><th scope="col"><abbr title="Lip Vertex Error">LVE</abbr> ↓</th><th scope="col"><abbr title="Mouth Opening Distance error">MOD</abbr> ↓</th><th scope="col"><abbr title="Facial Dynamics Deviation">FDD</abbr> ↓</th></tr></thead>
+            <tbody><tr><th scope="row">VOCA</th><td>6.5563</td><td>33.7083</td><td>8.1816</td></tr>
+<tr><th scope="row">MeshTalk</th><td>5.9181</td><td>18.9012</td><td>5.1025</td></tr>
+<tr><th scope="row">FaceFormer</th><td>5.3077</td><td>16.7510</td><td>4.6408</td></tr>
+<tr><th scope="row">CodeTalker</th><td>4.7914</td><td>13.4410</td><td>4.1170</td></tr>
+<tr><th scope="row">FaceDiffuser</th><td>4.2986</td><td>8.6695</td><td>3.9098</td></tr>
+<tr><th scope="row">DiffPoseTalk</th><td>5.3128</td><td>12.6930</td><td>3.8256</td></tr>
+<tr><th scope="row">DiffSpeaker</th><td>4.2829</td><td>8.4091</td><td>3.8535</td></tr>
+<tr><th scope="row">Imitator</th><td>4.3515</td><td>10.3524</td><td>3.8066</td></tr>
+<tr><th scope="row">SelfTalk</th><td>4.2485</td><td>8.2838</td><td>3.5761</td></tr>
+<tr><th scope="row">StreamingTalker</th><td>4.2504</td><td>8.5208</td><td>3.6690</td></tr>
+<tr class="ours"><th scope="row">HeteroTalk</th><td>3.9765</td><td>7.5720</td><td>2.8551</td></tr></tbody>
+          </table>
+          <p class="table-note">Scales in mm: LVE 10⁻⁴, MOD 10⁻³, FDD 10⁻⁵.</p>
+        </article>
+          <article class="benchmark">
+          <h3>VOCASET <small>test-other</small></h3>
+          <table aria-label="VOCASET test-other benchmark results">
+            <thead><tr><th scope="col">Method</th><th scope="col"><abbr title="Lip Vertex Error">LVE</abbr> ↓</th><th scope="col"><abbr title="Mouth Opening Distance error">MOD</abbr> ↓</th><th scope="col"><abbr title="Facial Dynamics Deviation">FDD</abbr> ↓</th></tr></thead>
+            <tbody><tr><th scope="row">VOCA</th><td>4.9245</td><td>4.7131</td><td>4.8447</td></tr>
+<tr><th scope="row">MeshTalk</th><td>4.5441</td><td>4.4520</td><td>5.2062</td></tr>
+<tr><th scope="row">FaceFormer</th><td>4.1090</td><td>4.2001</td><td>4.6675</td></tr>
+<tr><th scope="row">CodeTalker</th><td>3.9445</td><td>4.1834</td><td>4.5422</td></tr>
+<tr><th scope="row">FaceDiffuser</th><td>4.1089</td><td>3.8069</td><td>4.2647</td></tr>
+<tr><th scope="row">DiffPoseTalk</th><td>3.9110</td><td>3.8819</td><td aria-label="Not reported">–</td></tr>
+<tr><th scope="row">DiffSpeaker</th><td>3.1478</td><td>3.5339</td><td>4.4031</td></tr>
+<tr><th scope="row">Imitator</th><td>3.1352</td><td>3.6610</td><td aria-label="Not reported">–</td></tr>
+<tr><th scope="row">SelfTalk</th><td>3.2238</td><td>3.4585</td><td>4.0912</td></tr>
+<tr><th scope="row">StreamingTalker</th><td>2.7206</td><td>3.4987</td><td>4.8704</td></tr>
+<tr class="ours"><th scope="row">HeteroTalk</th><td>2.6747</td><td>2.8824</td><td>3.4067</td></tr></tbody>
+          </table>
+          <p class="table-note">Scales in mm: LVE 10⁻⁵, MOD 10⁻³, FDD 10⁻⁷.</p>
+        </article>
+        </div>
+
+      <h3 class="qualitative-title">Qualitative comparison</h3>
+      <figure class="paper-figure comparison">
+        <a href="qualitative.webp" aria-label="Open the full-resolution qualitative comparison">
+          <img src="qualitative.webp" alt="Phoneme-aligned comparison of HeteroTalk and three baselines with ground truth on BIWI and VOCASET." width="1434" height="928" loading="lazy">
+        </a>
+        <figcaption>Phoneme-level comparisons on BIWI Test-B and VOCASET test-other. Each column aligns the speech frame and identity across methods.</figcaption>
+      </figure>
+    </section>
+
+    <section id="citation" class="section">
+      <div class="citation-heading">
+        <h2>BibTeX</h2>
+        <button type="button" id="copy-citation" hidden>Copy BibTeX</button>
+      </div>
+      <pre><code id="bibtex">@inproceedings{han2027heterotalk,
+  title     = {HeteroTalk: Heterogeneity-Matched Motion Representation
+               with Prototype-Space Policy Refinement for Speech-Driven
+               3D Facial Animation},
+  author    = {Han, Jin‘ang and Zhang, Xiangyue and Tu, Zhigang},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+      <span class="visually-hidden" id="copy-status" role="status"></span>
+      <p class="availability">Code and pretrained checkpoints are forthcoming.</p>
+    </section>
+  </main>
+</body>
+</html>
